@@ -54,7 +54,7 @@ As únicas conexões externas do Geppetto são a checagem de licença e de atual
 
 1. Baixe o instalador apenas de uma destas fontes oficiais:
    - https://github.com/Lens-Tech-BR/geppetto-releases/releases
-   - https://api.lenstech.com.br/download
+   - https://geppetto.lenstech.com.br/download
 2. Cada release publica `SHA256SUMS.txt` (Windows) e `SHA256SUMS-macos.txt` (macOS). Compare o hash calculado com o publicado.
 
 Windows (PowerShell):
