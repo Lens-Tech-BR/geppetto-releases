@@ -1,0 +1,8 @@
+Analisei o módulo de pagamentos e encontrei duas formas de seguir.
+
+Qual abordagem você prefere?
+  1. Refatorar o módulo inteiro agora
+  2. Corrigir só o bug e abrir uma tarefa para a refatoração
+  3. Outra coisa (descreva)
+
+>

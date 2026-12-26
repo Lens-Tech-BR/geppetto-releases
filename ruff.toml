@@ -1,0 +1,8 @@
+# Regras fixadas no conjunto que era o padrão do ruff até a 0.16 (E4, E7, E9, F), contra o qual o
+# código foi escrito. O ruff 0.17 liga por padrão dezenas de outras famílias (medido com --isolated:
+# 231 pendências já no código antigo); adotá-las é uma decisão à parte.
+# `.geppetto/` guarda worktrees isolados (cópias do repo): o ruff não deve lintá-los.
+extend-exclude = [".geppetto"]
+
+[lint]
+select = ["E4", "E7", "E9", "F"]

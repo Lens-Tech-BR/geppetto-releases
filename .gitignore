@@ -1,0 +1,67 @@
+# ==============================================================================
+# Gitignore — Geppetto CLI
+# ==============================================================================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ambientes virtuais Python
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Diretório de execução e estados em runtime (runs)
+runs/
+
+# Bancos de dados SQLite locais e logs de WAL
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-wal
+*.sqlite-shm
+
+# Caches de teste e cobertura
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Tudo do Geppetto dentro do projeto: rascunhos (.geppetto/tmp/) e worktrees isolados (.geppetto/worktrees/)
+.geppetto/
+
+# Credenciais, tokens de daemon e configurações locais
+*.token
+*.local.yaml
+
+# Arquivos de log
+*.log
+
+# IDEs e editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Sistema Operacional
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Empacotamento (PyInstaller)
+build/
+dist/
+
+# Variáveis de ambiente e segredos locais
+.env
+.env.*
+
+# Certificados e chaves criptográficas privadas
+*.pem
+*.key
+*.p12
+*.pfx

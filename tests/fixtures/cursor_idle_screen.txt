@@ -1,0 +1,8 @@
+ Li geppetto_app/launch.py e geppetto_app/cursor.py (somente leitura): o registro do MCP é idempotente e
+ grava só a entrada `geppetto` em ~/.cursor/mcp.json. Nenhum arquivo foi alterado.
+
+ ┌────────────────────────────────────────────────────────────────────────────────────────────┐
+ │ → Add a follow-up                                                                          │
+ └────────────────────────────────────────────────────────────────────────────────────────────┘
+  Grok 4.7 256K Medium Fast · 12%   Run Everything
+  ~/Herd/geppetto-cli · main

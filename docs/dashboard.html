@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geppetto CLI — Dashboard de Evolução</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #38bdf8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --purple: #a855f7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 2rem 1rem;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-top: 0.5rem;
+      font-size: 1.05rem;
+    }
+
+    .section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: 1.2rem;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Tabelas */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.8rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    th {
+      background-color: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background-color: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-done {
+      background-color: rgba(34, 197, 94, 0.2);
+      color: var(--success);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .badge-next {
+      background-color: rgba(245, 158, 11, 0.2);
+      color: var(--warning);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .badge-planned {
+      background-color: rgba(56, 189, 248, 0.2);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    .badge-future {
+      background-color: rgba(168, 85, 247, 0.2);
+      color: var(--purple);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+    }
+
+    /* Cards de Fases */
+    .phase-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+    }
+
+    .phase-card {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.2rem;
+      border-left: 4px solid var(--border);
+    }
+
+    .phase-card.done {
+      border-left-color: var(--success);
+    }
+
+    .phase-card.current {
+      border-left-color: var(--warning);
+      background: rgba(245, 158, 11, 0.05);
+    }
+
+    .phase-card.planned {
+      border-left-color: var(--primary);
+    }
+
+    .phase-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 0.8rem;
+      font-style: italic;
+    }
+
+    ul.task-list {
+      list-style: none;
+      margin-left: 0.5rem;
+    }
+
+    ul.task-list li {
+      position: relative;
+      padding-left: 1.5rem;
+      margin-bottom: 0.4rem;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+
+    ul.task-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0.5rem;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    ul.task-list li.done::before {
+      content: "✓";
+      color: var(--success);
+    }
+
+    /* Estrutura de Ondas */
+    .waves-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .wave-step {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      padding: 1rem;
+      border-radius: 6px;
+    }
+
+    .wave-title {
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .sessions-subgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.6rem;
+    }
+
+    .session-chip {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.6rem;
+      font-size: 0.85rem;
+    }
+
+    .session-chip strong {
+      display: block;
+      color: #fff;
+      margin-bottom: 0.2rem;
+    }
+
+    .action-box {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      padding: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    .action-box code {
+      background: #000;
+      padding: 0.2rem 0.4rem;
+      border-radius: 3px;
+      color: #38bdf8;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🪵🤖 Geppetto CLI — Dashboard de Evolução</h1>
+      <p class="subtitle">Visão executiva do status atual, roadmap de migração e matriz de riscos técnicos.</p>
+    </header>
+
+    <!-- STATUS ATUAL DOS COMPONENTES -->
+    <div class="section">
+      <h2>1. Status Geral dos Componentes</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Componente</th>
+            <th>Estado Atual</th>
+            <th>Mecanismo Atual</th>
+            <th>Próximo Passo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Planejador (Orquestrador)</strong></td>
+            <td><span class="badge badge-done">Operacional</span></td>
+            <td>Claude Opus 5 via <code>claude -p</code> (JSON)</td>
+            <td>Adicionar classificação <code>kind: 'text' | 'code'</code></td>
+          </tr>
+          <tr>
+            <td><strong>Executores (Sessões)</strong></td>
+            <td><span class="badge badge-done">Operacional (One-shot)</span></td>
+            <td><code>claude -p</code> e <code>agy -p</code> (JSON)</td>
+            <td>Migrar para streaming NDJSON (<code>stream-json</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>Scheduler (Despacho)</strong></td>
+            <td><span class="badge badge-done">Operacional (Ondas)</span></td>
+            <td><code>asyncio.gather</code> por lotes</td>
+            <td>Despacho contínuo com <code>asyncio.FIRST_COMPLETED</code></td>
+          </tr>
+          <tr>
+            <td><strong>Persistência de Estado</strong></td>
+            <td><span class="badge badge-done">Operacional</span></td>
+            <td>SQLite local via <code>asyncio.to_thread</code></td>
+            <td>Ativar modo WAL e expandir schema (<code>events</code>, <code>runs</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>Isolamento de Código</strong></td>
+            <td><span class="badge badge-planned">Planejado</span></td>
+            <td>Repositório compartilhado</td>
+            <td>Git Worktrees dinâmicos fora da raiz do repo</td>
+          </tr>
+          <tr>
+            <td><strong>Transporte & Telemetria</strong></td>
+            <td><span class="badge badge-planned">Planejado</span></td>
+            <td>Callback in-process de terminal</td>
+            <td>Daemon FastAPI + WebSockets + Barramento Pub/Sub</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ROADMAP DE FASES -->
+    <div class="section">
+      <h2>2. Roadmap de Evolução por Fases</h2>
+      <div class="phase-grid">
+
+        <!-- FASE BASE -->
+        <div class="phase-card done">
+          <h3>Fase Base: Esqueleto Funcional Headless <span class="badge badge-done">Concluído</span></h3>
+          <p class="phase-desc">Execução ponta a ponta sem custo de API por token.</p>
+          <ul class="task-list">
+            <li class="done">Planejador Opus 5 gerando DAG em JSON via <code>claude -p</code>.</li>
+            <li class="done">Executores Sonnet e Gemini isolados por subprocesso via <code>claude -p</code> e <code>agy -p</code>.</li>
+            <li class="done">Persistência SQLite local com propagação transitiva de falhas (<code>blocked</code>).</li>
+            <li class="done">Agregação do resultado final em <code>runs/&lt;run_id&gt;/result.md</code>.</li>
+          </ul>
+        </div>
+
+        <!-- FASE 0 -->
+        <div class="phase-card current">
+          <h3>Fase 0: Saneamento & Contratos Compartilhados <span class="badge badge-next">Próxima Ação</span></h3>
+          <p class="phase-desc">Onda 0 (Solo · ~1h) — Estabilização do motor e congelamento de contratos.</p>
+          <ul class="task-list">
+            <li><strong>0.1 Scheduler Contínuo:</strong> Trocar <code>gather</code> por <code>asyncio.wait(..., return_when=FIRST_COMPLETED)</code>.</li>
+            <li><strong>0.2 Padronização de Erro:</strong> Retornar <code>SessionResult(status="failed", error=...)</code> sem classes fabricadas dinamicamente.</li>
+            <li><strong>0.3 SQLite WAL:</strong> Ativar <code>PRAGMA journal_mode=WAL</code> e <code>busy_timeout=5000</code>.</li>
+            <li><strong>0.4 Schema Idempotente:</strong> Adicionar <code>kind</code>, <code>track</code>, <code>cwd</code>, <code>session_id</code> e tabelas <code>runs</code> e <code>events</code>.</li>
+            <li><strong>0.5 Contrato Congelado:</strong> Criar <code>core/events.py</code> com dataclass <code>SessionEvent</code> e <code>append_event</code>.</li>
+          </ul>
+        </div>
+
+        <!-- FASE 1 -->
+        <div class="phase-card planned">
+          <h3>Fase 1: Streaming Unificado & Telemetria <span class="badge badge-planned">Onda 1 · S1</span></h3>
+          <p class="phase-desc">Sessão Paralela 1 (Sonnet 5) — Saída em tempo real token a token.</p>
+          <ul class="task-list">
+            <li>Subprocessos com <code>--output-format stream-json --verbose</code> em ambas as CLIs.</li>
+            <li>Normalização idêntica de eventos para <code>SessionEvent</code> (UI não distingue provedor).</li>
+            <li>Buffer de 16MB no StreamReader para evitar <code>LimitOverrunError</code>.</li>
+            <li>Timeout de ociosidade (<code>idle_timeout_seconds</code>) vs limite absoluto (<code>hard_timeout_seconds</code>).</li>
+            <li>Captura de tokens reais e custo em USD a partir do evento <code>result</code>.</li>
+          </ul>
+        </div>
+
+        <!-- FASE 2 -->
+        <div class="phase-card planned">
+          <h3>Fase 2: Git Worktrees para Executores de Código <span class="badge badge-planned">Onda 1 · S2</span></h3>
+          <p class="phase-desc">Sessão Paralela 2 (Sonnet 5) — Paralelismo real sem corrupção de git.</p>
+          <ul class="task-list">
+            <li>Módulo <code>core/worktree.py</code>: <code>create_track</code>, <code>remove_track</code>, <code>diff</code> e <code>integrate</code>.</li>
+            <li>Worktrees fora da árvore de código: <code>../.geppetto-worktrees/&lt;run_id&gt;/&lt;track&gt;</code>.</li>
+            <li>Proteções de Windows: suporte a <code>core.longpaths</code> e cleanup idempotente com <code>prune</code>.</li>
+            <li>Merge sequencial topológico com marcação de <code>conflict</code> sem sobrescrita destrutiva.</li>
+          </ul>
+        </div>
+
+        <!-- FASE 3 -->
+        <div class="phase-card planned">
+          <h3>Fase 3: Daemon FastAPI & Barramento Pub/Sub <span class="badge badge-planned">Onda 1 · S3</span></h3>
+          <p class="phase-desc">Sessão Paralela 3 (Sonnet 5) — Backend local para sustentar interfaces.</p>
+          <ul class="task-list">
+            <li>Barramento <code>core/bus.py</code> com descarte de clientes lentos (proteção do agente).</li>
+            <li>Servidor FastAPI + WebSocket (<code>/runs/{id}/events?from_seq=N</code>).</li>
+            <li>Persistência em dois níveis: SQLite para metadados e <code>.jsonl</code> em disco para stream bruto.</li>
+            <li>Segurança restrita: bind exclusivo em <code>127.0.0.1</code> e token local obrigatório.</li>
+          </ul>
+        </div>
+
+        <!-- FASE 4 -->
+        <div class="phase-card planned">
+          <h3>Fase 4: Integração Geral & Governor de Cota <span class="badge badge-future">Onda 2</span></h3>
+          <p class="phase-desc">Onda 2 (Solo · Opus 5) — Conexão completa dos módulos desenvolvidos em paralelo.</p>
+          <ul class="task-list">
+            <li>Scheduler consumindo streaming e alocando worktrees por trilha.</li>
+            <li>Rate limit governor: redução dinâmica de concorrência ao receber <code>rate_limit_event</code>.</li>
+            <li>CLI refatorada para operar como cliente do Daemon (mantendo flag <code>--local</code>).</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ESTRUTURA DE ONDAS -->
+    <div class="section">
+      <h2>3. Estrutura de Execução em Ondas (Desenvolvimento Paralelo)</h2>
+      <div class="waves-timeline">
+        <div class="wave-step">
+          <div class="wave-title">🟢 ONDA 0 — Solo (~1h)</div>
+          <p style="color: var(--muted); font-size: 0.9rem;">Fase 0: Saneamento + Congelamento dos contratos compartilhados (<code>core/events.py</code>, <code>config.yaml</code>, <code>requirements.txt</code>).</p>
+        </div>
+
+        <div class="wave-step">
+          <div class="wave-title">🔵 ONDA 1 — 4 Sessões Paralelas em Arquivos Disjuntos</div>
+          <div class="sessions-subgrid">
+            <div class="session-chip">
+              <strong>S1 · Fase 1 (Streaming)</strong>
+              <span>Sonnet 5 · <code>core/sessions/*</code></span>
+            </div>
+            <div class="session-chip">
+              <strong>S2 · Fase 2 (Worktrees)</strong>
+              <span>Sonnet 5 · <code>core/worktree.py</code>, <code>planner.py</code></span>
+            </div>
+            <div class="session-chip">
+              <strong>S3 · Fase 3 (Daemon)</strong>
+              <span>Sonnet 5 · <code>daemon.py</code>, <code>core/bus.py</code></span>
+            </div>
+            <div class="session-chip">
+              <strong>S4 · Testes da Fase 1</strong>
+              <span>Gemini 3.1 Pro · <code>tests/</code></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="wave-step">
+          <div class="wave-title">🟣 ONDA 2 — Integração Solo (Opus 5)</div>
+          <p style="color: var(--muted); font-size: 0.9rem;">Merge e amarração: Scheduler consumindo streaming, worktrees e daemon de verdade + Governor de cota.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MATRIZ DE RISCOS -->
+    <div class="section">
+      <h2>4. Matriz de Riscos & Decisões Técnicas</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Risco Técnico</th>
+            <th>Nível</th>
+            <th>Impacto</th>
+            <th>Estratégia de Mitigação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Throttling de Cota OAuth</strong></td>
+            <td><span class="badge badge-next">Médio</span></td>
+            <td>Alto</td>
+            <td>Concorrência padrão baixa (<code>max_parallel: 2</code>); governor dinâmico reduz slots no <code>rate_limit_event</code>.</td>
+          </tr>
+          <tr>
+            <td><strong><code>agy</code> com <code>cwd</code> fora do repo</strong></td>
+            <td><span class="badge badge-next">Médio</span></td>
+            <td>Alto</td>
+            <td>Validar empiricamente se o <code>agy</code> aceita <code>cwd</code> arbitrário para worktrees; documento de fallback em <code>MIGRATION.md</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>File handles abertos no Windows</strong></td>
+            <td><span class="badge badge-done" style="color: var(--danger); border-color: rgba(239, 68, 68, 0.4);">Alto</span></td>
+            <td>Médio</td>
+            <td>Terminar subprocessos explicitamente antes de <code>git worktree remove --force</code>; pruning prévio.</td>
+          </tr>
+          <tr>
+            <td><strong>Deadlock em buffers de subprocesso</strong></td>
+            <td><span class="badge badge-done" style="color: var(--danger); border-color: rgba(239, 68, 68, 0.4);">Alto</span></td>
+            <td>Alto</td>
+            <td>Leitura concorrente com tarefas separadas para <code>stdout</code> e <code>stderr</code>, com buffer ampliado para 16MB.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- PRÓXIMA AÇÃO -->
+    <div class="action-box">
+      <h3 style="color: #fff; margin-bottom: 0.3rem;">⚡ Próxima Ação Imediata: Executar Onda 0</h3>
+      <p style="font-size: 0.95rem; color: #e2e8f0;">
+        Copie o prompt da <strong>Fase 0</strong> em <code>docs/PROMPTS.md</code> para iniciar o saneamento do <code>core/scheduler.py</code>, ativação do modo WAL no SQLite e congelamento do <code>core/events.py</code>.
+      </p>
+    </div>
+
+  </div>
+</body>
+</html>

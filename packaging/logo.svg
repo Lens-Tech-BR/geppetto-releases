@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Geppetto">
+  <title>Geppetto</title>
+  <defs>
+    <!-- Vidro Fumê Grafite Escuro (Smoked Obsidian Glass — igual à UI do Geppetto Desktop) -->
+    <linearGradient id="discBody" gradientUnits="userSpaceOnUse" x1="140" y1="140" x2="884" y2="884">
+      <stop offset="0" stop-color="#151821"/>
+      <stop offset="0.52" stop-color="#0c0e14"/>
+      <stop offset="1" stop-color="#08090d"/>
+    </linearGradient>
+
+    <!-- Aura interna sutilíssima de monitor OLED atrás do centro -->
+    <radialGradient id="oledAura" gradientUnits="userSpaceOnUse" cx="530" cy="512" r="360">
+      <stop offset="0" stop-color="#5fa8ff" stop-opacity="0.13"/>
+      <stop offset="0.62" stop-color="#3b82f6" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#0c0e14" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Borda Lapidada Fina (Precision Micro-Bevel estilo Linear/Raycast) -->
+    <linearGradient id="rimOuter" gradientUnits="userSpaceOnUse" x1="178" y1="178" x2="846" y2="846">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.38"/>
+      <stop offset="0.5" stop-color="#27272a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#5fa8ff" stop-opacity="0.35"/>
+    </linearGradient>
+
+    <!-- Lâmina 1 — Painel Esquerdo do Orquestrador -->
+    <linearGradient id="pane1Fill" gradientUnits="userSpaceOnUse" x1="333" y1="188" x2="333" y2="836">
+      <stop offset="0" stop-color="#e6f1ff" stop-opacity="0.96"/>
+      <stop offset="0.5" stop-color="#85bfff" stop-opacity="0.96"/>
+      <stop offset="1" stop-color="#5fa8ff" stop-opacity="0.96"/>
+    </linearGradient>
+
+    <!-- Lâmina 2 — Painel Superior Direito (Agente CLI 1) -->
+    <linearGradient id="pane2Fill" gradientUnits="userSpaceOnUse" x1="494" y1="188" x2="780" y2="430">
+      <stop offset="0" stop-color="#7cc0ff" stop-opacity="0.82"/>
+      <stop offset="1" stop-color="#4a94f7" stop-opacity="0.82"/>
+    </linearGradient>
+
+    <!-- Lâmina 3 — Painel Inferior Direito (Agente CLI 2) -->
+    <linearGradient id="pane3Fill" gradientUnits="userSpaceOnUse" x1="494" y1="590" x2="812" y2="836">
+      <stop offset="0" stop-color="#5fa8ff" stop-opacity="0.76"/>
+      <stop offset="1" stop-color="#3478f6" stop-opacity="0.76"/>
+    </linearGradient>
+
+    <!-- Lâmina 4 — Painel Horizontal Ativo de Terminal (Barra do G — CLI em Foco) -->
+    <linearGradient id="pane4Fill" gradientUnits="userSpaceOnUse" x1="494" y1="448" x2="836" y2="574">
+      <stop offset="0" stop-color="#f0f7ff" stop-opacity="0.98"/>
+      <stop offset="0.48" stop-color="#8ec5ff" stop-opacity="0.98"/>
+      <stop offset="1" stop-color="#5fa8ff" stop-opacity="0.98"/>
+    </linearGradient>
+
+    <clipPath id="discClip">
+      <circle cx="512" cy="512" r="468"/>
+    </clipPath>
+
+    <!-- Recortes com cantos técnicos suaves dos 3 painéis sobre o anel R_out=324, R_in=188 -->
+    <clipPath id="clipPane1">
+      <rect x="180" y="180" width="298" height="664" rx="12"/>
+    </clipPath>
+    <clipPath id="clipPane2">
+      <polygon points="494,180 820,180 768,312 652,402 494,402"/>
+    </clipPath>
+    <clipPath id="clipPane3">
+      <rect x="494" y="590" width="350" height="254" rx="12"/>
+    </clipPath>
+
+    <filter id="discShadow" x="-8%" y="-8%" width="116%" height="118%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+    <filter id="paneShadow" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#050609" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <!-- Disco Circular em Vidro Fumê Grafite Escuro -->
+  <circle cx="512" cy="512" r="472" fill="url(#discBody)" filter="url(#discShadow)"/>
+
+  <g clip-path="url(#discClip)">
+    <circle cx="512" cy="512" r="472" fill="url(#discBody)"/>
+    <circle cx="512" cy="512" r="472" fill="url(#oledAura)"/>
+    <!-- Linhas ortogonais hairlines ultra-sutis alinhadas às fendas do split-pane -->
+    <line x1="484" y1="40" x2="484" y2="984" stroke="#ffffff" stroke-opacity="0.04" stroke-width="2"/>
+    <line x1="40" y1="578" x2="984" y2="578" stroke="#ffffff" stroke-opacity="0.04" stroke-width="2"/>
+  </g>
+
+  <!-- Borda Lapidada Fina (Precision Micro-Bevel) -->
+  <circle cx="512" cy="512" r="470" fill="none" stroke="url(#rimOuter)" stroke-width="5"/>
+  <circle cx="512" cy="512" r="456" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1.5"/>
+
+  <!-- Monograma "G" Arquitetônico em #5fa8ff Construído por 4 Lâminas em Split-Pane -->
+  <g filter="url(#paneShadow)">
+    <!-- Lâmina 1: Painel Esquerdo do Orquestrador (x=188..478, fenda vertical em 478..494) -->
+    <g clip-path="url(#clipPane1)">
+      <path d="M 512 188 A 324 324 0 1 0 512 836 L 512 700 A 188 188 0 1 1 512 324 Z"
+            fill="url(#pane1Fill)"
+            stroke="#ffffff" stroke-opacity="0.45" stroke-width="2.5" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Lâmina 2: Painel Superior Direito — Agente CLI 1 (arco superior direito até -38°) -->
+    <g clip-path="url(#clipPane2)">
+      <path d="M 494 188.5 A 324 324 0 0 1 767.3 312.5 L 660.1 396.3 A 188 188 0 0 0 494 324.9 Z"
+            fill="url(#pane2Fill)"
+            stroke="#bfe0ff" stroke-opacity="0.38" stroke-width="2.5" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Lâmina 3: Painel Inferior Direito — Agente CLI 2 (abaixo da fenda horizontal y=574..590) -->
+    <g clip-path="url(#clipPane3)">
+      <path d="M 494 699.1 A 188 188 0 0 0 683.4 590 L 826.5 590 A 324 324 0 0 1 494 835.5 Z"
+            fill="url(#pane3Fill)"
+            stroke="#93c5fd" stroke-opacity="0.32" stroke-width="2.5" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Lâmina 4: Painel Horizontal Ativo de Terminal (Barra do "G" — CLI em Foco) -->
+    <rect x="494" y="448" width="342" height="126" rx="16"
+          fill="url(#pane4Fill)"
+          stroke="#ffffff" stroke-opacity="0.55" stroke-width="2.5"/>
+
+    <!-- Micro-prompt minimalista de CLI ativa no interior esquerdo da Lâmina 4 -->
+    <g fill="none" stroke="#0c0e14" stroke-opacity="0.52" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 530 493 L 548 511 L 530 529"/>
+      <line x1="562" y1="529" x2="586" y2="529"/>
+    </g>
+  </g>
+</svg>

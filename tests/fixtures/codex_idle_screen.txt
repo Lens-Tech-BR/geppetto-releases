@@ -1,0 +1,11 @@
+› Resuma como o Codex recebe o effort no lançamento (leitura apenas, sem alterar nada)
+
+• Li geppetto_app/launch.py e geppetto_app/catalog.py. O Codex CLI recebe o nível de raciocínio assim:
+  - `--reasoning <nível>` quando o `--help` do CLI lista a flag (`launch._codex_help`);
+  - senão, `-c model_reasoning_effort=<nível>` (minimal, low, medium, high, xhigh, max, ultra).
+  Verificação concluída por leitura do código, sem acessar dados externos, alterar/criar arquivos ou executar build/testes; nenhum
+  recurso essencial foi negado.
+Worked for 20s • 18:17
+› Ask Codex to do anything
+  GPT-6-Astra low · ~/Herd/geppetto-cli · Resuma leitura do Codex
+  ← for agents · ? for shortcuts

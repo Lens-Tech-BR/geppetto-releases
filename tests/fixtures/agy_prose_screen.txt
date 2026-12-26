@@ -1,0 +1,4 @@
+Para escolher uma opção na tela de configuração, o usuário normalmente vê a dica
+"Enter to select" ao lado de cada item e navega com as setas do teclado. Neste
+projeto, porém, a configuração é um arquivo YAML, então vou editar o arquivo e
+continuar escrevendo a explicação para você antes de finalizar

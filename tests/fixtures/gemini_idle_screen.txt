@@ -1,0 +1,6 @@
+✦ Pronto. Atualizei o README e rodei os testes: todos passaram.
+
+ ╭──────────────────────────────────────────────────────────────╮
+ │ >   Type your message or @path/to/file                       │
+ ╰──────────────────────────────────────────────────────────────╯
+ ~/projeto (main*)          no sandbox (see /docs)      gemini-3-pro (99% context left)

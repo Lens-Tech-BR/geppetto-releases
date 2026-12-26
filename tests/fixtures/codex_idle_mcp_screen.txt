@@ -1,0 +1,9 @@
+› Analise como os argumentos do Codex são montados para o orquestrador (apenas leitura)
+
+• O orquestrador Codex usa o template MCP do provedor quando existe; os argumentos saem de geppetto_app/launch.py.
+  Sem esse template MCP, acrescenta -c mcp_servers.geppetto.{command,args,tool_timeout_sec,env.<chave>}=..., com timeout de 3600.
+  Verificação estática concluída; nenhum arquivo alterado/criado, build ou teste executado; nenhuma negativa encontrada.
+Worked for 19s • 18:17
+› Ask Codex to do anything
+  GPT-6-Astra low · ~/Herd/geppetto-cli · Analise argumentos do Codex
+  ← for agents · ? for shortcuts

@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+# ATENÇÃO IAs (Claude, Gemini, Codex):
+# Permissões mínimas no topo (contents: read) por segurança (princípio do menor privilégio).
+# O CI é estritamente de validação e não deve ter permissão de escrita em nenhuma circunstância.
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verificar qualidade e testes
+    runs-on: ubuntu-latest
+    steps:
+      # Fixado por commit SHA completo (imutável contra invasão/mutabilidade de tags).
+      # Atualizado automaticamente pelo Dependabot.
+      - name: Checkout do código
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Configurar Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version-file: .python-version
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+
+      # Commit 738c479: o runner limpo de Linux não possui os CLIs no PATH.
+      # Criamos stubs para que a suíte consiga localizar os executáveis esperados.
+      - name: Criar stubs de CLIs no PATH (runner Linux)
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          for name in claude claude.exe agy agy.exe codex codex.exe cursor-agent cursor-agent.exe; do
+            printf '#!/bin/sh\nexit 0\n' > "$HOME/.local/bin/$name"
+            chmod +x "$HOME/.local/bin/$name"
+          done
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
+
+      # Instalação determinística exigindo validação de hashes de todas as dependências
+      - name: Instalar dependências Python
+        run: |
+          python -m pip install --require-hashes -r requirements.lock
+          python -m pip install ruff
+
+      - name: Instalar dependências e compilar UI
+        run: |
+          cd ui
+          npm ci
+          npm run lint
+          npm run build
+          cd ..
+
+      - name: Testes da UI
+        run: node --test ui/tests/*.test.*
+
+      - name: Lint Python (ruff)
+        run: python -m ruff check geppetto_app tests
+
+      - name: Testes Python (suíte segura)
+        run: >-
+          python -m pytest tests/
+          -k "not (test_kill_takes_the_grandchild_too or test_startup_with_license_resumes_open_sessions or test_activating_license_starts_open_orchestrators or test_removing_license_kills_running_terminals or test_revoked_license_on_refresh_kills_terminals or test_history_records_outcomes_corrections_and_cost or test_orchestrator_messages_count_as_corrections_only_for_executors or test_old_sessions_resume_the_right_orchestrator_after_migration or test_resume_closed_session_with_old_id_when_workspaces_json_was_not_migrated)"
+          --ignore=tests/test_desktop_app.py
+          -q

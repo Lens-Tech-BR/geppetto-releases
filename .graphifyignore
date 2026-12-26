@@ -1,0 +1,3 @@
+# Worktrees isolados e rascunhos dos executores (cópias do repo dentro de .geppetto/).
+# Não devem entrar no grafo de arquitetura.
+.geppetto/

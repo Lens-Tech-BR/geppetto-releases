@@ -1,0 +1,11 @@
+I found three build tools in this repository. Before changing anything I need to know which one you prefer.
+
+ ╭──────────────────────────────────────────────────────────────╮
+ │ Which build tool should I use?                               │
+ │                                                              │
+ │ ❯ 1. npm                                                     │
+ │   2. pnpm                                                    │
+ │   3. yarn                                                    │
+ │                                                              │
+ │ (Use arrow keys to move, Enter to select, Esc to cancel)     │
+ ╰──────────────────────────────────────────────────────────────╯

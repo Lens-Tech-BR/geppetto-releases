@@ -1,0 +1,29 @@
+# CLI e interface rica no terminal
+typer>=0.12.0
+rich>=13.0.0
+
+# Manipulação de configuração YAML
+pyyaml>=6.0
+
+# Daemon HTTP/WebSocket (Fase 3)
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+websockets>=13.0
+httpx>=0.27.0
+
+# Licenciamento: verificação Ed25519 de tokens e respostas assinadas da API
+cryptography>=42.0
+
+# App desktop (geppetto_app): CLIs reais em ConPTY, janela nativa WebView2, tela virtual p/ CLIs genéricos
+pywinpty>=3.0.0; sys_platform == "win32"
+ptyprocess>=0.7.0; sys_platform != "win32"  # PTY POSIX (macOS/Linux), mesma API do pywinpty
+pywebview>=6.0
+pyte>=0.8.2
+
+# Empacotamento do Geppetto.exe (packaging/build.py)
+pyinstaller>=6.10
+dmgbuild>=1.6.0; sys_platform == "darwin"
+
+# Testes
+pytest>=8.0.0
+pytest-asyncio>=0.24.0

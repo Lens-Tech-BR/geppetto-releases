@@ -1,0 +1,66 @@
+# ==============================================================================
+# Configuração do Orquestrador de Agentes (geppetto-cli) — Modo Local CLI
+# ==============================================================================
+
+# Aliases opcionais para CLIs instaladas. Em `models.*.cli`, use uma chave daqui,
+# um executável disponível no PATH ou um caminho absoluto.
+commands:
+  claude: "claude"
+  agy: "agy"
+
+# Valores iniciais editáveis pela interface. Cada papel aceita qualquer CLI e modelo.
+# `adapter` informa apenas qual formato stream-json a CLI produz: `claude` ou `agy`.
+models:
+  orchestrator:
+    cli: claude
+    model: opus
+    adapter: claude
+  executor:
+    cli: claude
+    model: sonnet
+    adapter: claude
+  general_executor:
+    cli: agy
+    model: gemini-4-hydrogen-medium
+    adapter: agy
+
+# Parâmetros de execução do Scheduler
+execution:
+  # Teto de subprocessos paralelos simultâneos.
+  # Elevado de 2 para 4 SOMENTE porque o governor de cota (core/governor.py) já existe:
+  # ao primeiro `rate_limit_event` ele encolhe o semáforo em runtime em vez de deixar a
+  # tarefa morrer com [RATE_LIMIT_EXCEEDED]. Sem o governor, 4 é imprudente
+  # (docs/MIGRATION.md — "Riscos abertos", item 1).
+  max_parallel_tasks: 4
+
+  # Timeout do planejamento (chamada única ao Opus). A execução das tarefas usa os
+  # timeouts de streaming abaixo, não este.
+  task_timeout_seconds: 300
+
+  # Timeout por ociosidade: sem NENHUM evento de streaming por N segundos = travou.
+  idle_timeout_seconds: 180
+
+  # Teto absoluto de segurança por tarefa, independente de estar streamando eventos.
+  hard_timeout_seconds: 3600
+
+  # Modo de permissão passado a `claude --permission-mode` quando a tarefa roda em worktree.
+  # 'bypassPermissions' só deve ser usado em worktree descartável (ver Fase 2).
+  permission_mode: "acceptEdits"
+
+# Worktrees por trilha do DAG (Fase 2).
+# Tarefas kind:'code' rodam no worktree da sua trilha; kind:'text' roda no repo, em leitura.
+worktree:
+  enabled: true
+  root: ".geppetto/worktrees"
+  base_ref: "main"
+
+# Daemon local (Fase 3). Bind sempre em 127.0.0.1 (ver docs/MIGRATION.md, 3.4).
+daemon:
+  host: "127.0.0.1"
+  port: 8787
+  token_path: "~/.geppetto/daemon.token"
+
+# Diretório padrão para persistência das runs
+paths:
+  runs_dir: "runs"
+  model_catalog: "~/.geppetto/models.json"
