@@ -223,7 +223,7 @@ def test_prerelease_artifact_globs_match_beta_names():
     ):
         assert fnmatch.fnmatch(name, pattern)
     text = _release_text()
-    assert "dist/*.dmg" in text and "dist/Geppetto-Setup-*.exe" in text
+    assert "dist/*.dmg" in text and r"dist\Geppetto-Setup-*.exe" in text
 
 
 @needs_release_workflow
@@ -236,3 +236,16 @@ def test_checksums_only_list_installer_with_installer_flag():
 def test_release_verify_checks_tag_matches_app_version():
     text = (WORKFLOWS_DIR / "release.yml").read_text(encoding="utf-8")
     assert "Conferir tag x versão do app" in text and '"$TAG" != "v$VERSION"' in text
+
+
+@needs_release_workflow
+def test_release_uses_no_artifacts_and_public_verifies_sha256():
+    text = _release_text()
+    assert "upload-artifact" not in text
+    assert "download-artifact" not in text
+    data = _load_yaml(WORKFLOWS_DIR / "release.yml")
+    public_steps = data["jobs"]["public"]["steps"]
+    public_runs = "\n".join(str(s.get("run", "")) for s in public_steps)
+    assert "gh release download" in public_runs
+    assert "for sums in SHA256SUMS-macos.txt SHA256SUMS.txt" in public_runs
+    assert "sha256sum -c -" in public_runs
